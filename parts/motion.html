@@ -1,0 +1,109 @@
+<script>
+(function () {
+  // Every plan here came out of the app's own engine (parts/plans.json), so the chart, the dial and the words are what unlag shows.
+  var T = /*PLANS*/, G = /*GLYPHS*/, $ = function (id) { return document.getElementById(id); }, root = document.documentElement;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wall(min) { return new Date(min * 6e4); } // minutes already shifted into the local zone, read as UTC
+  function clock(min) { var d = wall(min), h = d.getUTCHours(), m = d.getUTCMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function hour(min) { return clock(min).replace(':00', ''); }
+  function day(min, long) { var d = wall(min), w = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()]; return long ? w + ', Jan ' + d.getUTCDate() : w + ' ' + d.getUTCDate(); }
+  function span(min) { var h = Math.floor(min / 60), m = Math.round(min % 60); return (h ? h + 'h' : '') + (h && m ? ' ' : '') + (m || !h ? m + (h ? 'm' : ' min') : ''); }
+
+  function chart(box, t, extra) {
+    var n = t.rows.length + (extra || 0), html = '<div class="axis"><span class="nights">Night of</span>';
+    [0, 6, 12, 18].forEach(function (h) { html += '<span style="left:' + h / 24 * 100 + '%">' + hour(t.z + t.bo + h * 60) + '</span>'; });
+    html += '</div><div class="rows"><div class="targets"><div class="target" style="left:' + t.tg[0] * 100 + '%;width:' + t.tg[1] * 100 + '%"></div></div>';
+    for (var r = 0; r < n; r++) html += '<div class="row" data-r="' + r + '" style="--r:' + r + '"><span>' + day(t.z + t.bo + r * 1440) + '</span><div class="track"></div></div>';
+    box.innerHTML = html + '</div>'; draw(box, t);
+  }
+  // Bars are matched by kind and row, so a new plan slides the old bars instead of replacing them.
+  function draw(box, t) {
+    [].forEach.call(box.querySelectorAll('.row'), function (row) {
+      var r = +row.dataset.r, a = r * 1440, track = row.querySelector('.track'), want = [];
+      row.classList.toggle('gone', r >= t.rows.length);
+      t.marks.forEach(function (m) { var s = Math.max(m[1], a), e = Math.min(m[2], a + 1440); if (e - s > 3) want.push([m[0], (s - a) / 14.4, (e - s) / 14.4]); });
+      var s = Math.max(t.dep, a), e = Math.min(t.arr, a + 1440); if (e - s > 3) want.push(['air', (s - a) / 14.4, (e - s) / 14.4]);
+      var seen = {}, live = [];
+      want.forEach(function (w) {
+        var key = w[0] + (seen[w[0]] = (seen[w[0]] || 0) + 1), el = track.querySelector('[data-k="' + key + '"]');
+        if (!el) { el = document.createElement('i'); el.className = w[0]; el.dataset.k = key; track.appendChild(el); }
+        el.style.left = w[1] + '%'; el.style.width = 'calc(' + w[2] + '% - 2px)'; el.style.opacity = ''; live.push(el);
+      });
+      [].forEach.call(track.querySelectorAll('i'), function (el) { if (live.indexOf(el) < 0) el.style.opacity = 0; });
+    });
+  }
+
+  // The dial from the app: two ticks an hour, night in indigo, the hand on local time and the dot on your body.
+  var dial = $('dial'), hand = null;
+  function pt(p, r) { var a = p * 2 * Math.PI - Math.PI / 2; return (106 + Math.cos(a) * r).toFixed(2) + ' ' + (106 + Math.sin(a) * r).toFixed(2); }
+  (function () {
+    var s = '';
+    for (var i = 0; i < 48; i++) { var h = i / 2, night = h >= 23 || h <= 7, on = i % 2 === 0; s += '<path d="M' + pt(i / 48, 105 - (i % 12 ? on ? 10 : 6 : 14)) + 'L' + pt(i / 48, 105) + '" stroke="' + (night ? '#5452d0' : '#111113') + '" stroke-opacity="' + (night ? 1 : on ? .55 : .25) + '" stroke-width="' + (on ? 2 : 1.4) + '" stroke-linecap="round"/>'; }
+    dial.innerHTML = s + '<path id="d-arc" fill="none" stroke="#1b7f36" stroke-width="4"/><path id="d-gap" stroke="#fff" stroke-width="11"/><path id="d-hand" stroke="#111113" stroke-width="4.5" stroke-linecap="round"/><circle id="d-dot" r="7.5" fill="#1b7f36" stroke="#fff" stroke-width="3.5"/><text id="d-num" x="106" y="112" text-anchor="middle" font-size="42" font-weight="700" letter-spacing="-1.4" fill="#111113"></text><text id="d-word" x="106" y="134" text-anchor="middle" font-size="16" fill="#5c5c62">to go</text>';
+  })();
+  function face(local, rem) {
+    var p = (local % 1440) / 1440, b = p + rem / 1440, done = Math.abs(rem) < 1, d = $('d-dot'), at = pt(b, 80).split(' ');
+    $('d-hand').setAttribute('d', 'M' + pt(p, 73) + 'L' + pt(p, 104)); $('d-gap').setAttribute('d', 'M' + pt(p, 73) + 'L' + pt(p, 107));
+    $('d-arc').setAttribute('d', done ? '' : 'M' + pt(b, 80) + 'A80 80 0 0 ' + (rem < 0 ? 1 : 0) + ' ' + pt(p, 80));
+    d.setAttribute('cx', at[0]); d.setAttribute('cy', at[1]); d.style.display = done ? 'none' : '';
+    var t = span(Math.abs(rem)); $('d-num').textContent = done ? '✓' : t; $('d-num').setAttribute('fill', done ? '#1b7f36' : '#111113'); $('d-num').setAttribute('font-size', t.length > 4 && !done ? 29 : 42); $('d-word').textContent = done ? 'in sync' : 'to go';
+    dial.setAttribute('aria-label', done ? 'Body clock in sync' : 'Body clock has ' + t + ' to go');
+  }
+
+  var cur = T[0], box = $('chart'), range = $('time'), mark = document.createElement('b'), said = ''; mark.className = 'hand';
+  function text(id, v) { var e = $(id); if (e.textContent !== v) e.textContent = v; }
+  function set(m) {
+    var t = cur, on = null, next = null, first = m, zone = m < t.dep ? t.ao : t.bo, city = m < t.dep ? t.A : t.B;
+    t.marks.forEach(function (k) { if (k[1] <= m && m < k[2] && (!on || on[0] === 'night')) on = k; else if (k[1] > m && !next) next = k; if (k[2] <= m) first = k[2]; });
+    var kind = on ? on[0] : 'free', s = on ? on[1] : first, e = on ? on[2] : next ? next[1] : m, air = m >= t.dep && m < t.arr;
+    $('hero').dataset.now = kind;
+    if (said !== kind + s) {
+      said = kind + s; $('n-glyph').setAttribute('d', G[on ? on[0] : air ? 'flight' : 'coffee']);
+      text('n-name', on ? on[3] : air ? 'In the air' : next ? 'Nothing to do yet' : 'In sync'); 
+      text('n-why', on ? on[4] : next ? 'Next is ' + next[3].charAt(0).toLowerCase() + next[3].slice(1) + ', at ' + clock(t.z + zone + next[1]) + '.' : 'Your body is on local time. The plan is done.');
+    }
+    text('n-left', e > m ? span(e - m) : 'Done'); text('n-word', e > m ? on ? 'left' : 'free' : '');
+    $('n-bar').style.transform = 'scaleX(' + (e > s ? (m - s) / (e - s) : 1) + ')';
+    text('n-from', clock(t.z + zone + s)); text('n-to', clock(t.z + zone + e) + (e > m ? ', ' + city + ' time' : ''));
+    var r = Math.min(t.rows.length - 1, Math.floor(m / 1440)), rem = t.rem[Math.min(t.rem.length - 1, Math.floor(m / 60))], local = t.z + t.bo + m;
+    face(local, rem); text('c-city', t.B); text('c-local', clock(local)); text('c-body', clock(local + rem)); text('k-city', t.B);
+    var when = day(t.z + zone + m, true) + ', ' + clock(t.z + zone + m) + (air ? ' ' + city + ' time' : ' in ' + city); text('t-when', when);
+    [].forEach.call(box.querySelectorAll('.row'), function (el, i) { el.classList.toggle('on', i === r); if (i === r) { mark.style.left = (m - r * 1440) / 14.4 + '%'; el.querySelector('.track').appendChild(mark); } });
+    range.setAttribute('aria-valuetext', when + '. ' + $('n-name').textContent);
+  }
+  function pick(i, m) {
+    cur = T[i]; range.max = cur.rows.length * 1440 - 240; range.value = m; said = '';
+    box.querySelector('.rows') && box.querySelectorAll('.row').length === cur.rows.length && !still ? (relabel(), draw(box, cur)) : chart(box, cur); set(+range.value);
+  }
+  function relabel() {
+    [].forEach.call(box.querySelectorAll('.axis span:not(.nights)'), function (s, i) { s.textContent = hour(cur.z + cur.bo + i * 360); });
+    [].forEach.call(box.querySelectorAll('.row > span'), function (s, r) { s.textContent = day(cur.z + cur.bo + r * 1440); });
+    var g = box.querySelector('.target'); g.style.left = cur.tg[0] * 100 + '%'; g.style.width = cur.tg[1] * 100 + '%';
+  }
+  pick(0, 6705);
+  range.addEventListener('input', function () { box.querySelector('.rows').classList.remove('enter', 'go'); set(+range.value); });
+  box.addEventListener('click', function (e) {
+    var row = e.target.closest('.row'); if (!row) return;
+    var b = row.querySelector('.track').getBoundingClientRect(), x = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+    range.value = row.dataset.r * 1440 + x * 1440; set(+range.value);
+  });
+  document.querySelector('.routes').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    // Open each trip on its first bright light after landing.
+    var t = T[+b.dataset.i], k = t.marks.filter(function (m) { return m[0] === 'sun' && m[1] >= t.arr + 600; })[0]; pick(+b.dataset.i, Math.round((k[1] + 105) / 15) * 15);
+  });
+
+  chart($('chart2'), T[0], 1);
+  $('cant').addEventListener('click', function () {
+    var off = this.getAttribute('aria-pressed') !== 'true', t = T[off ? 1 : 0]; this.setAttribute('aria-pressed', off); this.textContent = off ? 'Put it back' : 'I can’t do this'; $('step').dataset.off = off ? 1 : 0;
+    draw($('chart2'), t); $('v-title').textContent = off ? 'Re-planned. It costs you 1 day.' : 'Adjusted 2 days after landing'; $('v-text').textContent = off ? 'You’ll be adjusted 3 days after landing, and the other steps are already re-timed.' : 'Without a plan, about 5 days.';
+  });
+
+  if (still || !('IntersectionObserver' in window)) { root.classList.remove('js'); return; }
+  var rows = box.querySelector('.rows'); [].forEach.call(rows.querySelectorAll('.track i'), function (i) { i.style.setProperty('--from', '90px'); });
+  rows.classList.add('enter'); requestAnimationFrame(function () { requestAnimationFrame(function () { rows.classList.add('go'); }); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  [].forEach.call(document.querySelectorAll('.rv, .rs'), function (el) { io.observe(el); });
+})();
+</script>
