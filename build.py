@@ -28,7 +28,7 @@ FAQ = [
     ("What if I’m only there for two days?", "Tell unlag when you fly home. On a short stay it can suggest staying on home time, so you don’t shift twice."),
     ("Do I have to take melatonin?", "No. It’s optional, and you can turn it off. The plan changes to match and tells you if it will take longer. Ask a doctor before taking it, especially if you’re pregnant, take other medicine or have a health condition."),
     ("What happens if my flight moves?", "Edit the trip and the plan is worked out again. That’s free for any plan you already have."),
-    ("Does it work without internet?", "Yes. Plans are made and kept on your device, so they work in airplane mode. There’s no account."),
+    ("Does it work without internet?", "Yes. Plans are made on your device, so they work in airplane mode. There’s no account to create."),
     ("What does it run on?", "iPhone, iPad and iPhone Duo with iOS 26 or later."),
     ("Is this medical advice?", "No. unlag is a planning tool. It doesn’t diagnose or treat any condition."),
 ]
@@ -48,12 +48,13 @@ SUPPORT = [
     ]),
     ("Purchases", [
         ("What’s free?", "Your first plan, from start to finish, with changes and the way home. After that, one trip is $4.99, or unlimited trips are $19.99 a year. Prices are in US dollars and vary by country."),
-        ("I paid and it isn’t showing.", "Open Settings in unlag and tap Restore purchases, using the same Apple Account you paid with. A single trip can’t be restored on another device, so write to us if one goes missing."),
+        ("I paid and it isn’t showing.", "Open Settings in unlag and tap Restore purchases, using the same Apple Account you paid with. Single trips come back too. If one is still missing, write to us."),
         ("How do I cancel the yearly plan?", "Open your device’s Settings, tap your name, then Subscriptions, and choose unlag. Cancel at least a day before it renews."),
         ("Can I get a refund?", "Apple handles refunds. Ask at <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>."),
     ]),
     ("Your data", [
-        ("Where are my trips kept?", "On your device. We never see them. Deleting a trip removes it, and deleting the app removes everything it saved there."),
+        ("I got a new phone. Where are my trips?", "Open unlag on the new phone while it’s online and signed in to the same Apple Account, with iCloud on. Your trips appear by themselves."),
+        ("Where are my trips kept?", "On your device and, if you use iCloud, in your own iCloud account. We never see them. Deleting a trip removes it from both."),
     ]),
 ]
 
@@ -166,7 +167,7 @@ write("support/index.html", head("Support · unlag", "Help with unlag: plans, re
 """ + footer("../"))
 
 updated, text = policy()
-write("privacy/index.html", head("Privacy policy · unlag", "What unlag keeps on your device, and what it never collects.", "privacy/", "../")
+write("privacy/index.html", head("Privacy policy · unlag", "Where unlag keeps your trips, and what it never collects.", "privacy/", "../")
       + "</head>\n<body>\n" + nav("../") + f"""<main class="shell narrow prose">
     <div class="page-head"><h1>Privacy policy</h1><p class="updated">{updated}</p></div>
     {text}

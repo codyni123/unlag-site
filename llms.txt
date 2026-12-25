@@ -4,7 +4,7 @@
 
 - Status: coming soon to the App Store
 - Price: the first plan is free. One more trip is $4.99. Unlimited trips are $19.99 a year. US prices.
-- Plans are made on the device. There is no account, and trips are not sent to a server.
+- Plans are made on the device. There is no account to create. Trips are kept on the device and in the traveler's own iCloud, and unlag's makers can't see them.
 - unlag is a planning tool, not medical advice.
 
 ## Pages
