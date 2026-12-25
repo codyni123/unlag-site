@@ -1,12 +1,12 @@
-# unlag privacy policy
+# Unlag privacy policy
 
 Last updated: December 24, 2026
 
-**Where your trips are kept.** Your trips, sleep hours, home city and plans are saved on your device and used only to work out your plan. If you use iCloud, your trips, with the sleep hours in them, are also saved to your own iCloud account. They come back if you reinstall unlag and appear on your other devices. unlag has no account to create and no server, and we can't see any of it.
+**Where your trips are kept.** Your trips, sleep hours, home city and plans are saved on your device and used only to work out your plan. If you use iCloud, your trips, with the sleep hours in them, are also saved to your own iCloud account. They come back if you reinstall Unlag and appear on your other devices. Unlag has no account to create and no server, and we can't see any of it.
 
-**Tracking.** unlag doesn't track you, and it contains no ads or analytics.
+**Tracking.** Unlag doesn't track you, and it contains no ads or analytics.
 
-**Purchases.** Apple handles payment. unlag learns only what you bought, so it can unlock it. Whether you've used your free plan, and which trips you've paid for, is saved with your trips so it's still known after a reinstall.
+**Purchases.** Apple handles payment. Unlag learns only what you bought, so it can unlock it. Whether you've used your free plan, and which trips you've paid for, is saved with your trips so it's still known after a reinstall.
 
 **Reminders and calendar.** Reminders are scheduled on your device. A calendar file is made only when you share a plan, and goes only where you send it.
 

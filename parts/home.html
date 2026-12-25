@@ -1,110 +1,177 @@
+{{nav}}
 <main>
-<header class="hero" id="hero" data-now="sun">
-  {{nav}}
-  <div class="shell stage">
-    <div>
-      <p class="kind">Jet lag planner for iPhone and iPad</p>
+<header class="hero">
+  <div class="shell">
+    <div class="intro">
       <h1>Jet lag, planned hour by hour.</h1>
-      <p class="lede">Enter your flight and unlag tells you when to get light, when to avoid it and when to sleep. The plan starts a few nights before you leave and runs until your body is on local time.</p>
+      <p class="lede">Enter your flight. Unlag tells you when to get light, when to stay in the dark and when to sleep, from a few nights before you leave until your body is on local time.</p>
       {{cta}}
     </div>
-    <div class="now" id="now" role="status" aria-live="polite">
-      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path id="n-glyph" fill-rule="evenodd" d="{{g_sun}}"/></svg>
-      <p class="name" id="n-name">Bright light</p>
-      <p class="why" id="n-why">Get outside, or use a 10,000 lux lamp.</p>
-      <p class="left"><b id="n-left">1h 15m</b> <span id="n-word">left</span></p>
-      <div class="gauge" aria-hidden="true"><i id="n-bar"></i></div>
-      <p class="ends"><span id="n-from">8:00 AM</span><span id="n-to">11:00 AM</span></p>
+
+    <div class="stage" id="trip" role="group" aria-label="A sample plan you can move through">
+      <div class="phone" id="phone" data-now="sun">
+        <div class="screen">
+          <div class="top"><div class="status"><span id="p-time">9:45</span><i></i></div></div>
+          <div class="now" id="now" role="status" aria-live="polite">
+            <p class="trip"><b id="p-city">London</b><span id="p-route">JFK to LHR, day 2 there</span></p>
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path id="n-glyph" fill-rule="evenodd" d="{{g_sun}}"/></svg>
+            <p class="name" id="n-name">Bright light</p>
+            <p class="why" id="n-why">Get outside, or use a 10,000 lux lamp.</p>
+            <p class="left"><b id="n-left">1h 15m</b> <span id="n-word">left</span></p>
+            <div class="gauge" aria-hidden="true"><i id="n-bar"></i></div>
+            <p class="ends"><span id="n-from">8:00 AM</span><span id="n-to">11:00 AM</span></p>
+          </div>
+          <div class="clockrow">
+            <svg class="dial" id="dial" viewBox="0 0 212 212" role="img" aria-label="Body clock"></svg>
+            <dl class="clocks"><div><dt id="c-city">London</dt><dd id="c-local">9:45 AM</dd></div><div><dt>Your body</dt><dd class="you" id="c-body">8:45 AM</dd></div></dl>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="seg routes" role="group" aria-label="Choose a flight"><button type="button" data-i="0" aria-pressed="true">JFK to LHR</button><button type="button" data-i="2" aria-pressed="false">LAX to HND</button><button type="button" data-i="3" aria-pressed="false">LHR to LAX</button></div>
+        <p class="when" id="t-when">Thu, Jan 14, 9:45 AM in London</p>
+        <div class="chart" id="chart"></div>
+        <input class="slide" type="range" id="time" min="600" max="11280" step="15" value="6705" aria-label="Move through the trip">
+        <div class="key" aria-hidden="true"><span><i style="background:var(--night)"></i>Sleep</span><span><i style="background:var(--sun)"></i>Light</span><span><i style="background:var(--shade)"></i>Dark</span><span><i style="border:1.5px solid var(--ink)"></i>In the air</span><span><i style="background:var(--band)"></i>Night in <b id="k-city" style="font-weight:400;margin-left:-3px">London</b></span></div>
+      </div>
     </div>
   </div>
 </header>
 
-<section class="trip" id="trip" aria-label="A sample plan">
+<section id="day">
   <div class="shell">
-    <div class="dial-row">
-      <svg class="dial" id="dial" viewBox="0 0 212 212" role="img" aria-label="Body clock"></svg>
-      <dl class="clocks"><div><dt id="c-city">London</dt><dd id="c-local">9:45 AM</dd></div><div><dt>Your body</dt><dd class="you" id="c-body">8:45 AM</dd></div></dl>
-    </div>
-    <div>
-      <div class="top-row">
-        <p id="t-when">Thu, Jan 14, day 2 there</p>
-        <div class="routes" role="group" aria-label="Choose a flight"><button type="button" data-i="0" aria-pressed="true">JFK to LHR</button><button type="button" data-i="2" aria-pressed="false">LAX to HND</button><button type="button" data-i="3" aria-pressed="false">LHR to LAX</button></div>
+    <div class="head"><h2>One day of the plan, to scale.</h2><p class="lede">This is the second day in London, after flying from New York. Three blocks move your clock. The rest of the day is yours. The green hours are what time it is for your body.</p></div>
+    <div class="scale" role="img" aria-label="Midnight to 8 AM, sleep, with the body’s low point at 6 AM. 8 to 11 AM, bright light. 8:30 AM to 3 PM, coffee is fine. 6 PM, melatonin if you use it. 7 to 11 PM, keep it dark. 11 PM, sleep.">
+      <div class="hours"><span style="--s:0">12 AM</span><span style="--s:4">4 AM</span><span style="--s:8">8 AM</span><span style="--s:11">11 AM</span><span style="--s:15">3 PM</span><span style="--s:19">7 PM</span></div>
+      <div class="lane">
+        <div class="block b-night" style="--s:0;--d:8"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_night}}"/></svg><b>Lights out</b><span>8h</span><p>Four hours earlier than at home.</p></div>
+        <div class="lowpoint" style="--s:6"><span>Low point,<br> 6 AM</span></div>
+        <div class="block b-sun" style="--s:8;--d:3"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_sun}}"/></svg><b>Bright light</b><span>3h</span><p>Outside, even if it’s cloudy.</p></div>
+        <div class="block b-free" style="--s:11;--d:8"><span>8h free</span></div>
+        <div class="block b-shade" style="--s:19;--d:4"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_shade}}"/></svg><b>Keep it dark</b><span>4h</span><p>Lamps low, screens dim.</p></div>
+        <div class="block b-night tail" style="--s:23;--d:1"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_night}}"/></svg><b>Lights out</b></div>
       </div>
-      <div class="chart" id="chart"></div>
-      <div class="slide"><input type="range" id="time" min="600" max="11520" step="15" value="6705" aria-label="Move through the trip"></div>
-      <div class="key" aria-hidden="true"><span><i style="background:var(--night)"></i>Sleep</span><span><i style="background:var(--sun)"></i>Light</span><span><i style="background:var(--shade)"></i>Dark</span><span><i style="border:2px solid var(--ink)"></i>In the air</span><span><i style="background:var(--band)"></i>Night in <b id="k-city" style="font-weight:400">London</b></span></div>
+      <div class="lane low">
+        <div class="block b-soft" style="--s:8.5;--d:6.5"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_coffee}}"/></svg><div><b>Coffee is fine</b><span>until 3 PM</span></div></div>
+        <div class="block b-soft dose" style="--s:18;--d:3.4"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_pill}}"/></svg><div><b>Melatonin</b><span>6 PM<i>, optional</i></span></div></div>
+      </div>
+      <div class="hours you"><span style="--s:0">11 PM</span><span style="--s:4">3 AM</span><span style="--s:8">7 AM</span><span style="--s:11">10 AM</span><span style="--s:15">2 PM</span><span style="--s:19">6 PM</span></div>
     </div>
   </div>
 </section>
 
-<section class="low">
+<section id="science">
   <div class="shell">
-    <div class="low-head"><h2 class="rv">The same daylight can help you or set you back.</h2><p class="sub rv d1">Your body has a low point each night, about two hours before you’d usually wake. What light does to your clock depends on which side of it you’re on.</p></div>
-    <div class="bend rv">
-      <div class="side before"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="{{g_shade}}"/></svg><h3>Before it, light pushes you later</h3><p>Flying east, this is when unlag says keep it dark.</p></div>
-      <div class="side after"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="{{g_sun}}"/></svg><h3>After it, light pulls you earlier</h3><p>Flying east, this is when unlag sends you outside.</p></div>
-      <div class="point" aria-hidden="true"><span>your low point</span></div>
+    <div class="head"><h2>The same light can help you or set you back.</h2><p class="lede">Your body has a low point each night, about two hours before you usually wake. Light before it makes you sleepy later. Light after it makes you sleepy earlier. Drag the light through the night to see.</p></div>
+    <div class="curve">
+      <div class="bar">
+        <p class="say" role="status"><b id="s-title">3 hours after your low point, light moves you earlier.</b><span id="s-text">Flying east, that’s what you need, so Unlag sends you outside.</span></p>
+        <div class="seg ways" role="group" aria-label="Direction of travel"><button type="button" data-way="east" aria-pressed="true">Flying east</button><button type="button" data-way="west" aria-pressed="false">Flying west</button></div>
+      </div>
+      <div class="plot" id="plot" data-way="east">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path class="before" id="c-before"/><path class="after" id="c-after"/><path class="axisline" d="M0 150H1000"/><path class="pivot" d="M500 0V300"/></svg>
+        <span class="tag up">Sleepy earlier</span><span class="tag down">Sleepy later</span><span class="tag mid">Low point</span>
+        <div class="bulb" id="bulb" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_sun}}"/></svg></div>
+        <input class="slide" type="range" id="light" min="-10" max="10" step="0.25" value="3" aria-label="When you get bright light, in hours from your low point">
+      </div>
+      <p class="note">A simplified shape, based on <a href="https://pubmed.ncbi.nlm.nih.gov/12717008/">Khalsa et al., 2003</a>. The low point moves as you adjust, so Unlag works out new hours for every day of the trip.</p>
     </div>
-    <p class="fine">Flying west, it’s the other way round. The low point also moves as you adjust, so unlag works out new hours for each day of the trip.</p>
   </div>
 </section>
 
-<section class="skip">
-  <div class="shell">
+<section id="skip">
+  <div class="shell duo">
     <div>
-      <h2 class="rv">Stuck in a meeting room all morning? Say so.</h2>
-      <p class="sub rv d1">Tap “I can’t do this” and unlag plans the rest of the trip again, then tells you what it costs. Try it on this one, your second morning in London.</p>
-      <div class="step rv d1" id="step"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="{{g_sun}}"/></svg><b>Bright light</b><span>8:00 AM to 11:00 AM, day 2 there</span><button type="button" id="cant" aria-pressed="false">I can’t do this</button></div>
+      <h2>Can’t do a step? Say so.</h2>
+      <p class="lede">Stuck in meetings all morning? Tap “I can’t do this”. Unlag plans the rest again and tells you what it costs. Try it on this one.</p>
+      <div class="step" id="step"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="{{g_sun}}"/></svg><b>Bright light</b><span>8:00 AM to 11:00 AM, day 2 there</span><button type="button" id="cant" aria-pressed="false">I can’t do this</button></div>
     </div>
-    <div class="rv d1">
+    <div>
       <p class="verdict" role="status"><b id="v-title">Adjusted 2 days after landing</b><span id="v-text">Without a plan, about 5 days.</span></p>
       <div class="chart" id="chart2"></div>
     </div>
   </div>
 </section>
 
-<section class="screens">
+<section id="trips">
   <div class="shell">
-    <h2 class="rv">Your trip on one side, your day on the other.</h2>
-    <p class="sub rv d1">On iPad and on an open iPhone Duo, the whole plan stays next to the day you’re reading. Close the Duo and you’re back to one instruction.</p>
-    <div class="set">
-      <figure class="rv"><figcaption>iPhone Duo</figcaption><div class="device d-duo"><img src="img/shots/duo-plan.webp" width="1300" height="915" loading="lazy" alt="unlag open on iPhone Duo: the trip chart to London on the left, the hours of day 2 on the right."></div></figure>
-      <figure class="rv d1"><figcaption>iPad</figcaption><div class="device d-pad"><img src="img/shots/ipad-plan.webp" width="1100" height="1467" loading="lazy" alt="unlag on iPad: eight nights of the trip beside one day, with lights out, bright light, caffeine and a nap."></div></figure>
-      <figure class="rv d2"><figcaption>iPhone</figcaption><div class="device d-phone"><img src="img/shots/phone-dark.webp" width="640" height="1391" loading="lazy" alt="unlag on iPhone in dark mode: Keep it dark, 19 minutes left, with the body clock in sync below."></div></figure>
+    <div class="head"><h2>Made for the trip you’re actually taking.</h2></div>
+    <div class="shots">
+      <figure><div class="device"><img src="img/shots/phone-form.webp" width="780" height="1696" loading="lazy" alt="Adding a trip from Los Angeles to Tokyo. The plan is worked out as you fill in the form."></div><figcaption><b>See the plan as you type</b>Every choice shows what it does to your recovery before you commit to it.</figcaption></figure>
+      <figure><div class="device"><img src="img/shots/phone-awake.webp" width="780" height="1696" loading="lazy" alt="In the air to London: Stay awake on board, 4 hours left, with London time and body time below."></div><figcaption><b>The flight is planned too</b>When to sleep on board, when to stay up, and what to do in the first hours after you land.</figcaption></figure>
+      <figure><div class="device"><img src="img/shots/phone-trips.webp" width="780" height="1696" loading="lazy" alt="The Trips tab: London under way, Paris coming up in 38 days."></div><figcaption><b>One trip after another</b>Plan next month’s trip now. It waits its turn while you finish this one.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>Connections</dt><dd>Up to three stops, each on its own local time.</dd></div>
+      <div><dt>Short stays</dt><dd>Home within three days? Unlag can keep you on home time, so you don’t shift twice.</dd></div>
+      <div><dt>Things you can’t move</dt><dd>Add a meeting or a wedding, and sleep is planned around it.</dd></div>
+      <div><dt>The way home</dt><dd>Your clock has to come back too. It’s included with the trip.</dd></div>
+      <div><dt>Morning person or night owl</dt><dd>Say which you are, and the light and melatonin times move with you.</dd></div>
+      <div><dt>Your calendar</dt><dd>Share the whole plan as a calendar file.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="shell">
+    <div class="head"><h2>Every night on one side, one day on the other.</h2><p class="lede">On iPad and on an open iPhone Duo, the whole trip stays next to the day you’re reading.</p></div>
+    <div class="wide-shot"><div class="tablet"><img src="img/shots/ipad-plan.webp" width="1500" height="2000" loading="lazy" alt="Unlag on iPad: eight nights of a trip to London beside the hours of arrival day."></div></div>
+  </div>
+</section>
+
+<section id="lock">
+  <div class="shell duo">
+    <div>
+      <h2>See the next step without opening the app.</h2>
+      <p class="lede">Check the Live Activity, the Dynamic Island or a widget. Reminders tell you when a step starts. Plans are made on your phone, so all of it works in airplane mode.</p>
+    </div>
+    <div class="lock" aria-hidden="true"><div class="glass">
+      <div class="isle"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_sun}}"/></svg>11 AM</div>
+      <p class="date">Thursday, January 14</p><p class="time">9:45</p>
+      <div class="stack">
+        <div class="push"><img src="img/touch-icon.png" alt="" width="38" height="38" loading="lazy"><span><b>Bright light</b>Get outside, or use a 10,000 lux lamp.</span></div>
+        <div class="card"><div><small><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_sun}}"/></svg>Now</small><b>Bright light</b><span>8:00 – 11:00 AM</span></div><div class="count"><b>1:15:00</b><span>left</span></div></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="shell proof">
+    <h2>What it’s based on.</h2>
+    <div>
+      <div class="text">
+        <p>Unlag follows <b>published studies</b> of how light and melatonin move the human body clock. Given the same trip, it always makes the same plan, and every step can tell you why it’s there.</p>
+        <p>We haven’t run a study of Unlag itself yet, so <b>you won’t find a success rate here</b>. Your first plan is free, so you can judge it on a real flight.</p>
+      </div>
+      <ul class="refs">
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/12717008/"><b>How light moves the clock</b><span>Khalsa et al., 2003</span></a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/20410229/"><b>How melatonin moves the clock</b><span>Burgess et al., 2010</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="out">
+<section id="price">
   <div class="shell">
-    <div><h2 class="rv">See the next step on your Lock Screen.</h2><p class="sub rv d1">Add the widget or follow the Live Activity, and you can check what to do without opening unlag. Reminders tell you when a step starts, even in airplane mode.</p></div>
-    <div class="bits" aria-hidden="true">
-      <div class="island rv"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_sun}}"/></svg>11 AM</div>
-      <div class="card y rv"><div class="row1"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_sun}}"/></svg>Now</div><b>Bright light</b>until 11:00 AM</div>
-      <div class="push rv d1"><img src="img/touch-icon.png" alt="" width="44" height="44" loading="lazy"><span><b>Keep it dark from now</b>Dim everything, warm screens.</span></div>
-      <div class="card k rv d1"><div class="row1"><svg class="glyph" viewBox="0 0 24 24"><path fill-rule="evenodd" d="{{g_shade}}"/></svg>Next</div><b>Keep it dark</b>7:00 PM to 11:00 PM</div>
+    <div class="head"><h2>Your first plan is free.</h2><p class="lede">Changing a plan is free too. If your flight moves, you never pay twice for the same trip.</p></div>
+    <div class="plans">
+      <div><h3>First plan</h3><p class="amt">Free</p><p>Every feature, start to finish. No account.</p></div>
+      <div><h3>One trip</h3><p class="amt">$4.99 <small>once</small></p><p>Changes and the way home included.</p></div>
+      <div><h3>Unlimited trips</h3><p class="amt">$19.99 <small>a year</small></p><p>Every flight for a year.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="price" id="price">
-  <div class="shell">
-    <h2 class="rv">Try it on a real flight first.</h2>
-    <div class="cols rv d1">
-      <div><h3>Your first plan</h3><p class="amt">Free</p><p>Start to finish, with every feature. You don’t need an account.</p></div>
-      <div><h3>One more trip</h3><p class="amt">$4.99</p><p>Pay once. Changes and the way home are included.</p></div>
-      <div><h3>Unlimited trips</h3><p class="amt">$19.99</p><p>A year of plans, for people who fly a lot.</p></div>
-    </div>
-    <p class="fine">The yearly plan renews until you cancel it in your Apple Account settings. Prices are in US dollars and vary by country.</p>
+    <p class="note">The yearly plan renews until you cancel it in your Apple Account settings. Prices are in US dollars and vary by country.</p>
   </div>
 </section>
 
 <section class="qs" id="questions">
-  <div class="shell"><h2 class="rv">Before you fly</h2>{{faq}}</div>
+  <div class="shell"><h2>Questions</h2>{{faq}}</div>
 </section>
 
 <section class="closer">
-  <div class="shell"><h2 class="rv">Where are you flying next?</h2><div class="rv d1">{{cta}}<p class="under">Your first plan is free. iPhone and iPad, iOS 26 or later.</p></div></div>
-  <div class="stairs rs" aria-hidden="true"><div class="slot"></div><i style="top:0;--r:0"></i><i style="top:20.5%;--r:1"></i><i style="top:41%;--r:2"></i><i style="top:61.5%;--r:3"></i><i style="top:82%;--r:4"></i></div>
+  <div class="shell">
+    <div><h2>Where are you flying next?</h2>{{cta}}</div>
+    <div class="stairs rs" aria-hidden="true"><div class="slot"></div><i style="top:8%;--r:0"></i><i style="top:26%;--r:1"></i><i style="top:44%;--r:2"></i><i style="top:62%;--r:3"></i><i style="top:80%;--r:4"></i></div>
+  </div>
 </section>
 </main>
