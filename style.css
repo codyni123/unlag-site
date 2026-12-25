@@ -233,6 +233,7 @@ h2 + .lede { margin-top: 18px; }
 .closer { margin-top: var(--section); padding: 0; background: var(--night); color: #fff; overflow: clip; }
 .closer .shell { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; min-height: 460px; } .closer h2 { margin-bottom: 26px; } .closer .button { background: #fff; color: #111113; } .closer .note { margin-top: 14px; color: rgba(255, 255, 255, .86); }
 .stairs { position: relative; align-self: stretch; min-height: 240px; } .stairs .slot { position: absolute; inset: 0 0 0 auto; width: 46%; background: rgba(0, 0, 0, .16); } .stairs i { position: absolute; right: 0; width: 46%; height: 13%; border-radius: 12px; background: #fff; opacity: calc(.34 + var(--r) * .15); transform: translateX(calc((var(--r) - 4) * 24%)); } .stairs i:last-child { background: var(--sun); opacity: 1; }
+.js .rv { transition: opacity .7s var(--ease), transform .7s var(--ease); } .js .rv:not(.in) { opacity: 0; transform: translateY(14px); }
 .js .stairs i { transition: transform 1.3s var(--ease); transition-delay: calc(var(--r) * 80ms); } .js .stairs:not(.in) i { transform: translateX(calc((var(--r) - 4) * 24% - 60%)); }
 @media (max-width: 760px) { .closer .shell { grid-template-columns: minmax(0, 1fr); padding-top: 72px; gap: 48px; } }
 
