@@ -4,11 +4,14 @@
 
 - Status: coming soon to the App Store
 - Price: the first plan is free. One more trip is $4.99. Unlimited trips are $19.99 a year. US prices.
-- Plans are made on the device. There is no account to create. Trips are kept on the device and in the traveler's own iCloud, and Unlag's makers can't see them.
+- It plans around connections (up to three stops), short stays, and events such as a meeting or a wedding. The way home is included with a trip.
+- If a step can't be done, Unlag plans the rest again and says what it costs.
+- Plans are made on the device and work in airplane mode. There is no account to create. Trips are kept on the device and in the traveler's own iCloud, and Unlag's makers can't see them.
+- The timing follows published studies of how light and melatonin shift the body clock, including Khalsa et al., 2003 and Burgess et al., 2010. Unlag itself hasn't been tested in a study.
 - Unlag is a planning tool, not medical advice.
 
 ## Pages
 
-- [Home](https://codyni123.github.io/unlag-site/): what it does, a sample plan, price and questions
+- [Home](https://codyni123.github.io/unlag-site/): what it does, a sample plan to move through, price and questions
 - [Support](https://codyni123.github.io/unlag-site/support/): help and contact
 - [Privacy](https://codyni123.github.io/unlag-site/privacy/): privacy policy
